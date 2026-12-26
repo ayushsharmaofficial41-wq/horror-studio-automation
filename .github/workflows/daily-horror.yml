@@ -1,0 +1,27 @@
+
+name: Daily Horror Studio
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  studio-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Start Horror Studio
+        run: |
+          echo "Horror Studio started!"
+          echo "Checking morning/evening schedule..."
+          date -u
+
+      - name: Workflow status
+        run: echo "Scheduler is working."
+        
