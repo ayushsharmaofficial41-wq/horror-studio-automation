@@ -11,6 +11,47 @@ permissions:
   contents: read
 
 jobs:
+  generate-story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Gemini SDK
+        run: pip install google-genai
+
+      - name: Generate Hindi horror story
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate_story.py
+
+      - name: Save generated story
+        uses: actions/upload-artifact@v4
+        with:
+          name: hindi-horror-story
+          path: output/*.txt
+          if-no-files-found: error
+          retention-days: 7
+
+name: Daily Horror Studio
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
   studio-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
